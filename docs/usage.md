@@ -135,7 +135,7 @@ The [American Optometric Association](https://www.aoa.org/healthy-eyes/eye-and-v
 
 On the **Breaks** tab, select **Suggest looking out the window**. Choose **Look into the distance** under **Exercise to preview** and select **Preview · 5 sec**. To see these scenes on every short break, also choose **Look into the distance** under **Short break exercise** and select **Save**. Clear the checkbox to see the tiger looking into the distance from a cliff.
 
-<img src="images/en/window-snow.png" width="490" alt="The tiger watching snow fall over the mountains between 12:00 and 12:59">
+<img src="images/en/window-summer-guest.png" width="490" alt="The tiger watching a small bird on a flowering branch at noon">
 
 TigerEye picks one of 11 scenes when the break or preview starts. It uses the local Windows clock and the same schedule every day of the year.
 
@@ -146,9 +146,9 @@ TigerEye picks one of 11 scenes when the break or preview starts. It uses the lo
 | 06:00–06:59 | Dawn |
 | 07:00–08:59 | Morning light |
 | 09:00–09:59 and 14:00–14:59 | Clear skies |
-| 10:00–10:59 and 15:00–15:59 | Rain |
+| 10:00–10:59 and 15:00–15:59 | Sunshower |
 | 11:00–11:59 and 16:00–16:59 | Rainbow |
-| 12:00–12:59 | Snowfall |
+| 12:00–12:59 | A winged visitor |
 | 13:00–13:59 | Open shutters |
 | 17:00–17:59 | Golden leaves |
 | 18:00–18:59 | Sunset |

@@ -10,16 +10,16 @@
 </p>
 
 <p align="center">
-  <strong><a href="https://github.com/Smithbox-ai/TigerEye/releases/download/v1.0.0/TigerEye-1.0.0-win-x64.zip">Download TigerEye 1.0.0 for Windows x64</a></strong> · <a href="https://github.com/Smithbox-ai/TigerEye/releases/download/v1.0.0/TigerEye-1.0.0-win-x64.zip.sha256">SHA-256</a><br>
+  <strong><a href="https://github.com/Smithbox-ai/TigerEye/releases/download/v1.0.1/TigerEye-1.0.1-win-x64.zip">Download TigerEye 1.0.1 for Windows x64</a></strong> · <a href="https://github.com/Smithbox-ai/TigerEye/releases/download/v1.0.1/TigerEye-1.0.1-win-x64.zip.sha256">SHA-256</a><br>
   Portable ZIP · Works offline · 8 languages · <a href="LICENSE">MIT license</a>
 </p>
 
 <p align="center">
-  <img src="TigerEye/Assets/Window/Dawn.jpg" width="32%" alt="A white tiger resting by the window at sunrise">
-  <img src="TigerEye/Assets/Window/Rain.jpg" width="32%" alt="The tiger resting its chin on its paws as rain falls over the monastery">
-  <img src="TigerEye/Assets/Window/Moon.jpg" width="32%" alt="The tiger looking up at the moon with its paws on the windowsill">
+  <img src="TigerEye/Assets/Window/Rain.jpg" width="32%" alt="The tiger resting its chin on its paws as sunlit raindrops splash on the sill">
+  <img src="TigerEye/Assets/Window/Rainbow.jpg" width="32%" alt="The white tiger watching a butterfly beneath a rainbow over the mountains">
+  <img src="TigerEye/Assets/Window/SummerGuest.jpg" width="32%" alt="The tiger looking up at a small green bird on a flowering branch">
   <br>
-  <em>From dawn to moonlight · Three of the 11 scenes in <a href="#try-a-five-second-preview">Look into the distance</a></em>
+  <em><a href="#try-a-five-second-preview">Look into the distance</a> · 10:00 Sunshower · 11:00 Rainbow · 12:00 A winged visitor</em>
 </p>
 
 ## How breaks work
@@ -70,7 +70,7 @@ In normal mode, use **End break** or press <kbd>Esc</kbd> while TigerEye has foc
 Run this command in the download folder and compare the result with the **SHA-256** file linked above.
 
 ```powershell
-Get-FileHash .\TigerEye-1.0.0-win-x64.zip -Algorithm SHA256
+Get-FileHash .\TigerEye-1.0.1-win-x64.zip -Algorithm SHA256
 ```
 
 </details>
@@ -94,7 +94,7 @@ TigerEye saves your language immediately. Select **Save** for other changes. Clo
 2. Set **Exercise to preview** to **Look into the distance** and select **Preview · 5 sec**. The [view from the window](docs/usage.md#the-tiger-at-the-window) follows the same daily schedule all year, based on your local Windows clock. TigerEye never asks for your location.
 
 <p align="center">
-  <img src="docs/images/en/window-snow.png" width="390" alt="Look into the distance at noon with a snowy mountain view and a 20-second timer">
+  <img src="docs/images/en/window-summer-guest.png" width="390" alt="Look into the distance at noon with the tiger watching a bird and a 20-second timer">
   <img src="docs/images/en/stretch.png" width="390" alt="Time to stretch with the tiger stretching its paws and an option to postpone for one minute">
 </p>
 

@@ -88,9 +88,9 @@ You can add **one** option after the report path. Replace the `$arguments` assig
 | `'--verify-ui "{0}" --render-samples "{1}"' -f $report, "$out\samples"` | Export PNGs of windows and menus plus three five-second GIFs. The `samples` directory must not already exist. |
 | `'--verify-ui "{0}" --render-art "{1}"' -f $report, "$out\tiger.png"` | Export a PNG portrait of the tiger. |
 
-The compact cards for both guides come from `short-{language}.png`, `stretch-{language}.png` and `window-snow-{language}.png` in the sample directory. Use `en` or `ru` for the language. `emergency-{language}.png` shows the strict-mode button. Use `schedule-{language}.png` for the three snooze fields. These images are rendered at twice the logical size.
+The compact cards for both guides come from `short-{language}.png`, `stretch-{language}.png` and `window-summer-guest-{language}.png` in the sample directory. Use `en` or `ru` for the language. `emergency-{language}.png` shows the strict-mode button. Use `schedule-{language}.png` for the three snooze fields. These images are rendered at twice the logical size.
 
-Inspect `Window-*.png` to check the scene selection. Each of the eleven scenes has a compact card and a full-screen version with a `-Full` suffix. Use `window-snow.png` to check the 12:00–12:59 slot on any date.
+Inspect `Window-*.png` to check the scene selection. Each of the eleven scenes has a compact card and a full-screen version with a `-Full` suffix. Check that `window-summer-guest.png` shows “A winged visitor” from 12:00 to 12:59 on any date.
 
 `Advice-*.png` shows the still illustrations for each exercise. The full-screen versions also use the `-Full` suffix. To check the transition to animation, choose **Gentle blinking** in the app and compare the preview in **Off** and **Eyes only** modes.
 
@@ -112,7 +112,7 @@ The screenshots come from TigerEye's WPF windows and Windows Forms menus. For th
 | `stretch.png` | Compact **Time to stretch** card with 20 seconds remaining |
 | `schedule.png` | Weekdays from 09:00 to 18:00 with brief inactivity enabled |
 | `colors.png` | Full-screen background `#123854` and warning background `#FFD8A3` |
-| `short.png`, `window-snow.png` | **Look into the distance** at 20 seconds, first on the cliff and then by the window at noon |
+| `short.png`, `window-summer-guest.png` | **Look into the distance** at 20 seconds, first on the cliff and then by the window at noon |
 | `preview.png` | Five-second **Side to side** preview with animation off |
 | `reminder.png` | First warning at 30 seconds in normal mode |
 | `postponed.png` | Follow-up warning after postponing, with **Skip this cycle** available |
@@ -173,4 +173,4 @@ The tiger with a clock marks a long break warning. The primary portrait supports
 
 The [exercise artwork](../TigerEye/Assets/Advice) includes six transparent PNGs and the `EyeCues.png` sheet. For four eye close-ups, `MoonTiger.Advice` selects regions of that sheet without the divider lines. Check the `SourceRect` coordinates when replacing it. Short breaks with eye movement use animation when both the app and Windows allow it.
 
-The window scenes use [ten landscapes](../TigerEye/Assets/Window) and [OpenWindow.png](../TigerEye/Assets/Advice/OpenWindow.png). `ExerciseGuide.SceneAt` uses only the local hour when the card opens. The [daily schedule](usage.md#the-tiger-at-the-window) applies year-round. For example, hour 12 selects `Snow`, 13 selects `OpenWindow` and 17 selects `Round` (golden leaves). All monitors share a single copy. Compact mode decodes the JPEGs at 512 pixels wide and `OpenWindow.png` at 510 pixels wide.
+The window scenes use [ten landscapes](../TigerEye/Assets/Window) and [OpenWindow.png](../TigerEye/Assets/Advice/OpenWindow.png). `ExerciseGuide.SceneAt` uses only the local hour when the card opens. The [daily schedule](usage.md#the-tiger-at-the-window) applies year-round. For example, hours 10 and 15 select `Rain` (sunshower), hour 12 selects `SummerGuest` (a bird on a flowering branch), 13 selects `OpenWindow` and 17 selects `Round` (golden leaves). All monitors share a single copy. Compact mode decodes the JPEGs at 512 pixels wide and `OpenWindow.png` at 510 pixels wide.

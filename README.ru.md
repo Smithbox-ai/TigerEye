@@ -10,16 +10,16 @@
 </p>
 
 <p align="center">
-  <strong><a href="https://github.com/Smithbox-ai/TigerEye/releases/download/v1.0.0/TigerEye-1.0.0-win-x64.zip">Скачать TigerEye 1.0.0 для Windows x64</a></strong> · <a href="https://github.com/Smithbox-ai/TigerEye/releases/download/v1.0.0/TigerEye-1.0.0-win-x64.zip.sha256">SHA-256</a><br>
+  <strong><a href="https://github.com/Smithbox-ai/TigerEye/releases/download/v1.0.1/TigerEye-1.0.1-win-x64.zip">Скачать TigerEye 1.0.1 для Windows x64</a></strong> · <a href="https://github.com/Smithbox-ai/TigerEye/releases/download/v1.0.1/TigerEye-1.0.1-win-x64.zip.sha256">SHA-256</a><br>
   Без установки · Работает без интернета · 8 языков · <a href="LICENSE">Лицензия MIT</a>
 </p>
 
 <p align="center">
-  <img src="TigerEye/Assets/Window/Dawn.jpg" width="32%" alt="Белый тигр лежит у окна на рассвете">
-  <img src="TigerEye/Assets/Window/Rain.jpg" width="32%" alt="Тигр положил голову на лапы и смотрит на дождь над монастырём">
-  <img src="TigerEye/Assets/Window/Moon.jpg" width="32%" alt="Тигр опирается лапами на подоконник и смотрит на луну">
+  <img src="TigerEye/Assets/Window/Rain.jpg" width="32%" alt="Тигр положил голову на лапы и смотрит на слепой дождь за окном">
+  <img src="TigerEye/Assets/Window/Rainbow.jpg" width="32%" alt="Белый тигр следит за бабочкой на фоне радуги над горами">
+  <img src="TigerEye/Assets/Window/SummerGuest.jpg" width="32%" alt="Тигр смотрит на маленькую зелёную птицу на цветущей ветке">
   <br>
-  <em>От рассвета до лунной ночи · Три из 11 иллюстраций к упражнению <a href="#попробуйте-за-пять-секунд">«Взгляд вдаль»</a></em>
+  <em><a href="#попробуйте-за-пять-секунд">«Взгляд вдаль»</a> · 10:00 Слепой дождь · 11:00 Радуга · 12:00 Крылатый гость</em>
 </p>
 
 ## Как устроены перерывы
@@ -70,7 +70,7 @@
 Выполните команду в папке с архивом и сравните результат с файлом **SHA-256** по ссылке вверху страницы.
 
 ```powershell
-Get-FileHash .\TigerEye-1.0.0-win-x64.zip -Algorithm SHA256
+Get-FileHash .\TigerEye-1.0.1-win-x64.zip -Algorithm SHA256
 ```
 
 </details>
@@ -94,7 +94,7 @@ Get-FileHash .\TigerEye-1.0.0-win-x64.zip -Algorithm SHA256
 2. В списке **«Для предпросмотра»** выберите **«Взгляд вдаль»** и нажмите **«Попробовать · 5 с»**. [Вид за окном](docs/usage.ru.md#тигр-у-окна) зависит только от местного времени Windows. Расписание одинаково круглый год. TigerEye не запрашивает ваше местоположение.
 
 <p align="center">
-  <img src="docs/images/window-snow.png" width="390" alt="Карточка «Взгляд вдаль» в полдень с видом на заснеженные горы и таймером на 20 секунд">
+  <img src="docs/images/window-summer-guest.png" width="390" alt="Карточка «Взгляд вдаль» в полдень с тигром, птицей на ветке и таймером на 20 секунд">
   <img src="docs/images/stretch.png" width="390" alt="Карточка «Время размяться» с потягивающимся тигром и кнопкой отсрочки на минуту">
 </p>
 

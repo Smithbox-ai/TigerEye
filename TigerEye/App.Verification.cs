@@ -534,7 +534,7 @@ public partial class App
 
                 foreach (var (name, exercise, window, strict) in new[]
                 {
-                    ("short", Exercise.Distance, false, false), ("window-snow", Exercise.Distance, true, false),
+                    ("short", Exercise.Distance, false, false), ("window-summer-guest", Exercise.Distance, true, false),
                     ("stretch", Exercise.Stretch, false, false), ("emergency", Exercise.Distance, false, true)
                 })
                 {

@@ -93,7 +93,7 @@ public enum Exercise
 }
 
 /// <summary>Illustrations for the window view in the distance exercise.</summary>
-internal enum WindowScene { Clear, Morning, Moon, Round, Rain, Snow, Sunset, Dawn, Rainbow, Twilight, OpenWindow }
+internal enum WindowScene { Clear, Morning, Moon, Round, Rain, SummerGuest, Sunset, Dawn, Rainbow, Twilight, OpenWindow }
 
 internal static class ExerciseGuide
 {
@@ -109,7 +109,7 @@ internal static class ExerciseGuide
         9 or 14 => WindowScene.Clear,
         10 or 15 => WindowScene.Rain,
         11 or 16 => WindowScene.Rainbow,
-        12 => WindowScene.Snow,
+        12 => WindowScene.SummerGuest,
         13 => WindowScene.OpenWindow,
         17 => WindowScene.Round,
         18 => WindowScene.Sunset,

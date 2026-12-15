@@ -124,7 +124,7 @@ WindowScene[] sceneByHour =
     /* 00–03 */ WindowScene.Moon, WindowScene.Moon, WindowScene.Moon, WindowScene.Moon,
     /* 04–07 */ WindowScene.Moon, WindowScene.Twilight, WindowScene.Dawn, WindowScene.Morning,
     /* 08–11 */ WindowScene.Morning, WindowScene.Clear, WindowScene.Rain, WindowScene.Rainbow,
-    /* 12–15 */ WindowScene.Snow, WindowScene.OpenWindow, WindowScene.Clear, WindowScene.Rain,
+    /* 12–15 */ WindowScene.SummerGuest, WindowScene.OpenWindow, WindowScene.Clear, WindowScene.Rain,
     /* 16–19 */ WindowScene.Rainbow, WindowScene.Round, WindowScene.Sunset, WindowScene.Twilight,
     /* 20–23 */ WindowScene.Moon, WindowScene.Moon, WindowScene.Moon, WindowScene.Moon
 ];
