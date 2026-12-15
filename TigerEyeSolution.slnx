@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="TigerEye.Checks/TigerEye.Checks.csproj" />
+  <Project Path="TigerEye/TigerEye.csproj" />
+</Solution>

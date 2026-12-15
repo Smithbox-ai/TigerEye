@@ -1,0 +1,365 @@
+<Window x:Class="TigerEye.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="TigerEye" Icon="/Assets/TigerEye.ico" Width="760" Height="656" MinWidth="490" MinHeight="480"
+        WindowStartupLocation="CenterScreen" Background="{DynamicResource TigerPage}" Foreground="{DynamicResource TigerText}">
+    <WindowChrome.WindowChrome>
+        <!-- The 5 DIP resize area and the 23 DIP caption share one 28 DIP row. -->
+        <WindowChrome CaptionHeight="23" ResizeBorderThickness="5" GlassFrameThickness="0"
+                      CornerRadius="0" UseAeroCaptionButtons="False" />
+    </WindowChrome.WindowChrome>
+    <Window.Resources>
+        <Style x:Key="FieldLabel" TargetType="Label">
+            <Setter Property="Padding" Value="0,0,0,4" />
+            <Setter Property="Foreground" Value="{DynamicResource TigerMuted}" />
+            <Setter Property="FontSize" Value="13" />
+        </Style>
+        <Style x:Key="Field" TargetType="StackPanel">
+            <Setter Property="Width" Value="210" />
+            <Setter Property="Margin" Value="0,6,12,4" />
+        </Style>
+        <Style x:Key="SettingsCard" TargetType="Border" BasedOn="{StaticResource Card}">
+            <Setter Property="Padding" Value="16,7" />
+        </Style>
+        <Style x:Key="PageHeader" TargetType="TabItem">
+            <Setter Property="Foreground" Value="{DynamicResource TigerMuted}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TabItem">
+                        <Border x:Name="Header" Background="Transparent" BorderThickness="0,0,0,2" Padding="12,4">
+                            <ContentPresenter ContentSource="Header" RecognizesAccessKey="True" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="Header" Property="BorderBrush" Value="{DynamicResource TigerAccent}" />
+                                <Setter Property="Foreground" Value="{DynamicResource TigerText}" />
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Header" Property="Background" Value="{DynamicResource TigerCard}" />
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Header" Property="Background" Value="{DynamicResource {x:Static SystemColors.HighlightBrushKey}}" />
+                                <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.HighlightTextBrushKey}}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="CaptionButton" TargetType="Button">
+            <Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True" />
+            <Setter Property="Width" Value="44" />
+            <Setter Property="FontFamily" Value="Segoe Fluent Icons, Segoe MDL2 Assets" />
+            <Setter Property="FontSize" Value="11" />
+            <Setter Property="Foreground" Value="{DynamicResource TigerText}" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="AutomationProperties.Name" Value="{Binding ToolTip, RelativeSource={RelativeSource Self}}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="{DynamicResource TigerAccent}" />
+                    <Setter Property="Foreground" Value="{DynamicResource TigerPage}" />
+                </Trigger>
+                <Trigger Property="IsKeyboardFocused" Value="True">
+                    <Setter Property="Background" Value="{DynamicResource {x:Static SystemColors.HighlightBrushKey}}" />
+                    <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.HighlightTextBrushKey}}" />
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Background" Value="{DynamicResource TigerText}" />
+                    <Setter Property="Foreground" Value="{DynamicResource TigerPage}" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+    <Grid x:Name="WindowBody">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="28" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <DockPanel x:Name="CaptionBar" Background="{DynamicResource TigerPage}">
+            <Image Source="{Binding Icon, RelativeSource={RelativeSource AncestorType=Window}}"
+                   Margin="12,0,7,0" Width="16" Height="16" RenderOptions.BitmapScalingMode="HighQuality" />
+            <StackPanel x:Name="CaptionActions" Orientation="Horizontal" DockPanel.Dock="Right">
+                <Button x:Name="MinimizeButton" Style="{StaticResource CaptionButton}" Content="&#xE921;" Click="Minimize" />
+                <Button x:Name="MaximizeButton" Style="{StaticResource CaptionButton}" Click="ToggleMaximize" />
+                <Button x:Name="CloseButton" Style="{StaticResource CaptionButton}" Content="&#xE8BB;" Click="HideToTray" />
+            </StackPanel>
+            <TextBlock Text="{Binding Title, RelativeSource={RelativeSource AncestorType=Window}}"
+                       Foreground="{DynamicResource TigerMuted}" FontSize="12" FontWeight="SemiBold"
+                       TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+        </DockPanel>
+        <DockPanel Grid.Row="1" MaxWidth="720" Margin="20,4,20,3">
+            <Border x:Name="Portrait" Width="68" Height="68" Margin="0,0,12,0" Background="Transparent" />
+            <StackPanel VerticalAlignment="Center">
+                <DockPanel>
+                    <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" Margin="8,0,0,0" VerticalAlignment="Center">
+                        <ComboBox x:Name="LanguageSelector" Width="152" />
+                        <Button x:Name="MenuButton" Click="OpenTrayMenu" Content="⋯" Width="38" Margin="8,0,0,0" FontSize="18" Padding="4,0" />
+                    </StackPanel>
+                    <TextBlock x:Name="Heading" FontSize="24" FontWeight="SemiBold" VerticalAlignment="Center" TextWrapping="Wrap" />
+                </DockPanel>
+                <TextBlock x:Name="StatusText" FontSize="15" Foreground="{DynamicResource TigerMuted}" TextWrapping="Wrap" Margin="0,4,0,0" />
+            </StackPanel>
+        </DockPanel>
+        <TabControl x:Name="SettingsTabs" Grid.Row="2" MaxWidth="720" Margin="20,0"
+                    ItemContainerStyle="{StaticResource PageHeader}">
+            <TabControl.Template>
+                <ControlTemplate TargetType="TabControl">
+                    <DockPanel>
+                        <TabPanel DockPanel.Dock="Top" IsItemsHost="True" Margin="0,0,0,7"
+                                  KeyboardNavigation.TabNavigation="Once" KeyboardNavigation.DirectionalNavigation="Cycle" />
+                        <ContentPresenter x:Name="PART_SelectedContentHost" ContentSource="SelectedContent" />
+                    </DockPanel>
+                </ControlTemplate>
+            </TabControl.Template>
+            <TabItem x:Name="BasicTab">
+                <ScrollViewer x:Name="SettingsScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel>
+                        <Border Style="{StaticResource SettingsCard}">
+                            <StackPanel>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <CheckBox x:Name="ShortEnabled" FontSize="16" FontWeight="SemiBold" />
+                                    <Button x:Name="TryShort" Grid.Column="1" Click="PreviewShort" />
+                                </Grid>
+                                <WrapPanel>
+                                    <WrapPanel.Resources>
+                                        <Style TargetType="StackPanel" BasedOn="{StaticResource Field}">
+                                            <Setter Property="Width" Value="179" />
+                                            <Setter Property="Margin" Value="0,6,8,4" />
+                                        </Style>
+                                    </WrapPanel.Resources>
+                                    <StackPanel Width="140" IsEnabled="{Binding IsChecked, ElementName=ShortEnabled}">
+                                        <Label x:Name="ShortMinutesLabel" Style="{StaticResource FieldLabel}" Target="{Binding ElementName=ShortMinutes}" />
+                                        <TextBox x:Name="ShortMinutes" MaxLength="3" />
+                                    </StackPanel>
+                                    <StackPanel Width="144" IsEnabled="{Binding IsChecked, ElementName=ShortEnabled}">
+                                        <Label x:Name="ShortSecondsLabel" Style="{StaticResource FieldLabel}" Target="{Binding ElementName=ShortSeconds}" />
+                                        <TextBox x:Name="ShortSeconds" MaxLength="3" />
+                                    </StackPanel>
+                                    <StackPanel>
+                                        <Label x:Name="ShortExerciseLabel" Style="{StaticResource FieldLabel}" Target="{Binding ElementName=ShortExercise}" />
+                                        <ComboBox x:Name="ShortExercise" SelectedValuePath="Tag" />
+                                    </StackPanel>
+                                    <StackPanel Margin="0,6,0,4">
+                                        <Label x:Name="ExerciseLabel" Style="{StaticResource FieldLabel}" Target="{Binding ElementName=ExerciseSample}" />
+                                        <ComboBox x:Name="ExerciseSample" SelectedValuePath="Tag" />
+                                    </StackPanel>
+                                </WrapPanel>
+                                <WrapPanel ItemWidth="333">
+                                    <CheckBox x:Name="FullShort" />
+                                    <CheckBox x:Name="WindowNearby" />
+                                </WrapPanel>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource SettingsCard}">
+                            <StackPanel>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <CheckBox x:Name="LongEnabled" FontSize="16" FontWeight="SemiBold" />
+                                    <Button x:Name="TryLong" Grid.Column="1" Click="PreviewLong" />
+                                </Grid>
+                                <WrapPanel IsEnabled="{Binding IsChecked, ElementName=LongEnabled}">
+                                    <StackPanel Style="{StaticResource Field}">
+                                        <Label x:Name="LongMinutesLabel" Style="{StaticResource FieldLabel}" Target="{Binding ElementName=LongMinutes}" />
+                                        <TextBox x:Name="LongMinutes" MaxLength="3" />
+                                    </StackPanel>
+                                    <StackPanel Style="{StaticResource Field}">
+                                        <Label x:Name="LongLengthLabel" Style="{StaticResource FieldLabel}" Target="{Binding ElementName=LongLength}" />
+                                        <TextBox x:Name="LongLength" MaxLength="3" />
+                                    </StackPanel>
+                                    <StackPanel Style="{StaticResource Field}">
+                                        <Label x:Name="WarningLabel" Style="{StaticResource FieldLabel}" Target="{Binding ElementName=Warning}" />
+                                        <TextBox x:Name="Warning" AutomationProperties.LabeledBy="{Binding ElementName=WarningLabel}" MaxLength="3" />
+                                    </StackPanel>
+                                </WrapPanel>
+                                <CheckBox x:Name="Strict" />
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource SettingsCard}">
+                            <StackPanel>
+                                <TextBlock x:Name="BehaviorLabel" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,6" />
+                                <WrapPanel ItemWidth="333">
+                                    <CheckBox x:Name="Idle" />
+                                    <StackPanel Orientation="Horizontal" IsEnabled="{Binding IsChecked, ElementName=Idle}">
+                                        <Label x:Name="IdleMinutesLabel" Style="{StaticResource FieldLabel}" Target="{Binding ElementName=IdleMinutes}" VerticalAlignment="Center" Padding="0,0,12,0" />
+                                        <TextBox x:Name="IdleMinutes" Width="82" MaxLength="2" />
+                                    </StackPanel>
+                                    <CheckBox x:Name="Fullscreen" Margin="0,2" />
+                                    <DockPanel Margin="0,2,10,2">
+                                        <Label x:Name="MotionLabel" Target="{Binding ElementName=MotionSelector}" VerticalAlignment="Center" Style="{StaticResource FieldLabel}" Padding="0,0,10,0" />
+                                        <ComboBox x:Name="MotionSelector" />
+                                    </DockPanel>
+                                    <CheckBox x:Name="Sound" />
+                                    <CheckBox x:Name="Autostart" />
+                                </WrapPanel>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+            <TabItem x:Name="ScheduleTab">
+                <ScrollViewer x:Name="ScheduleScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <WrapPanel HorizontalAlignment="Center">
+                        <Border Style="{StaticResource Card}" Width="356" Margin="0,0,8,8">
+                            <StackPanel>
+                                <CheckBox x:Name="WorkHoursEnabled" FontSize="16" FontWeight="SemiBold" />
+                                <Grid Margin="0,8,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="84" />
+                                        <ColumnDefinition Width="84" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock x:Name="WeekdayHeader" Foreground="{DynamicResource TigerMuted}" />
+                                    <TextBlock x:Name="StartHeader" Grid.Column="1" Margin="6,0,0,0" Foreground="{DynamicResource TigerMuted}" />
+                                    <TextBlock x:Name="EndHeader" Grid.Column="2" Margin="6,0,0,0" Foreground="{DynamicResource TigerMuted}" />
+                                </Grid>
+                                <StackPanel x:Name="WorkWeekRows" IsEnabled="{Binding IsChecked, ElementName=WorkHoursEnabled}" />
+                                <TextBlock x:Name="HoursHint" Foreground="{DynamicResource TigerMuted}" TextWrapping="Wrap" Margin="0,10,0,0" />
+                            </StackPanel>
+                        </Border>
+                        <StackPanel Width="356">
+                            <Border Style="{StaticResource SettingsCard}">
+                                <StackPanel>
+                                    <CheckBox x:Name="CreditShortIdle" />
+                                    <DockPanel Margin="0,5,0,0" IsEnabled="{Binding IsChecked, ElementName=CreditShortIdle}">
+                                        <TextBox x:Name="ShortIdleSeconds" Width="78" MaxLength="3" DockPanel.Dock="Right" />
+                                        <Label x:Name="ShortIdleLabel" Style="{StaticResource FieldLabel}" Target="{Binding ElementName=ShortIdleSeconds}" VerticalAlignment="Center" />
+                                    </DockPanel>
+                                    <TextBlock x:Name="ShortIdleHint" Foreground="{DynamicResource TigerMuted}" TextWrapping="Wrap" Margin="0,6,0,0" />
+                                </StackPanel>
+                            </Border>
+                            <Border Style="{StaticResource SettingsCard}">
+                                <StackPanel>
+                                    <DockPanel>
+                                        <ComboBox x:Name="WarningLocation" DockPanel.Dock="Right" Width="178" />
+                                        <TextBlock x:Name="PositionLabel" TextWrapping="Wrap" VerticalAlignment="Center"
+                                                   Foreground="{DynamicResource TigerMuted}" Margin="0,0,6,0" />
+                                    </DockPanel>
+                                    <TextBlock x:Name="PostponeHeader" FontWeight="SemiBold" Margin="0,6,0,2" />
+                                    <UniformGrid Columns="3">
+                                        <StackPanel Margin="0,0,6,0">
+                                            <Label x:Name="ShortPostponeLabel" Style="{StaticResource FieldLabel}" Target="{Binding ElementName=ShortPostponeMinutes}" />
+                                            <ComboBox x:Name="ShortPostponeMinutes" />
+                                        </StackPanel>
+                                        <StackPanel Margin="3,0">
+                                            <Label x:Name="PostponeLabel" Style="{StaticResource FieldLabel}" Target="{Binding ElementName=PostponeMinutes}" />
+                                            <TextBox x:Name="PostponeMinutes" MaxLength="2" />
+                                        </StackPanel>
+                                        <StackPanel Margin="6,0,0,0">
+                                            <Label x:Name="LongPostponeLabel" Style="{StaticResource FieldLabel}" Target="{Binding ElementName=LongPostponeMinutes}" />
+                                            <ComboBox x:Name="LongPostponeMinutes" />
+                                        </StackPanel>
+                                    </UniformGrid>
+                                </StackPanel>
+                            </Border>
+                            <Border Style="{StaticResource SettingsCard}">
+                                <StackPanel>
+                                    <Label x:Name="TrayIconLabel" Style="{StaticResource FieldLabel}" Target="{Binding ElementName=TrayIconSelector}" />
+                                    <ListBox x:Name="TrayIconSelector" Margin="-6,0" Background="Transparent" BorderThickness="0" Padding="0"
+                                             ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Disabled">
+                                        <ListBox.ItemsPanel>
+                                            <ItemsPanelTemplate><UniformGrid Columns="4" /></ItemsPanelTemplate>
+                                        </ListBox.ItemsPanel>
+                                        <ListBox.ItemContainerStyle>
+                                            <Style TargetType="ListBoxItem">
+                                                <Setter Property="Foreground" Value="{DynamicResource TigerText}" />
+                                                <Setter Property="Template">
+                                                    <Setter.Value>
+                                                        <ControlTemplate TargetType="ListBoxItem">
+                                                            <Border x:Name="Tile" CornerRadius="8" Margin="1,1" Padding="1,3"
+                                                                    Background="Transparent" BorderThickness="2">
+                                                                <ContentPresenter HorizontalAlignment="Center" />
+                                                            </Border>
+                                                            <ControlTemplate.Triggers>
+                                                                <Trigger Property="IsMouseOver" Value="True">
+                                                                    <Setter TargetName="Tile" Property="BorderBrush" Value="{DynamicResource TigerMuted}" />
+                                                                </Trigger>
+                                                                <Trigger Property="IsSelected" Value="True">
+                                                                    <Setter TargetName="Tile" Property="Background" Value="{DynamicResource TigerPage}" />
+                                                                    <Setter TargetName="Tile" Property="BorderBrush" Value="{DynamicResource TigerAccent}" />
+                                                                </Trigger>
+                                                                <Trigger Property="IsKeyboardFocused" Value="True">
+                                                                    <Setter TargetName="Tile" Property="Background" Value="{DynamicResource {x:Static SystemColors.HighlightBrushKey}}" />
+                                                                    <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.HighlightTextBrushKey}}" />
+                                                                </Trigger>
+                                                            </ControlTemplate.Triggers>
+                                                        </ControlTemplate>
+                                                    </Setter.Value>
+                                                </Setter>
+                                            </Style>
+                                        </ListBox.ItemContainerStyle>
+                                    </ListBox>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </WrapPanel>
+                </ScrollViewer>
+            </TabItem>
+            <TabItem x:Name="ColorsTab">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel>
+                        <Border Style="{StaticResource SettingsCard}">
+                            <StackPanel>
+                                <DockPanel>
+                                    <TextBox x:Name="ScreenHex" DockPanel.Dock="Right" Width="110" />
+                                    <Label x:Name="ScreenColorLabel" Target="{Binding ElementName=ScreenHex}" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                </DockPanel>
+                                <WrapPanel x:Name="ScreenPalette" Margin="0,8,0,6" />
+                                <Border x:Name="ScreenSample" CornerRadius="8" Padding="12">
+                                    <TextBlock x:Name="ScreenSampleText" TextAlignment="Center" TextWrapping="Wrap" FontSize="16"/>
+                                </Border>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource SettingsCard}">
+                            <StackPanel>
+                                <DockPanel>
+                                    <TextBox x:Name="WarningHex" DockPanel.Dock="Right" Width="110" />
+                                    <Label x:Name="WarningColorLabel" Target="{Binding ElementName=WarningHex}" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                </DockPanel>
+                                <WrapPanel x:Name="WarningPalette" Margin="0,8,0,6" />
+                                <Border x:Name="WarningSample" CornerRadius="8" Padding="12">
+                                    <TextBlock x:Name="WarningSampleText" TextAlignment="Center" TextWrapping="Wrap" FontSize="16"/>
+                                </Border>
+                            </StackPanel>
+                        </Border>
+                        <TextBlock x:Name="PaletteHint" Foreground="{DynamicResource TigerMuted}" TextWrapping="Wrap" Margin="12,4" />
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+        </TabControl>
+        <StackPanel Grid.Row="3" MaxWidth="720" Margin="20,4,20,14">
+            <TextBlock x:Name="Feedback" TextWrapping="Wrap" Margin="0,0,0,6"
+                       Foreground="{DynamicResource TigerAccent}" AutomationProperties.LiveSetting="Polite">
+                <TextBlock.Style>
+                    <Style TargetType="TextBlock">
+                        <Style.Triggers>
+                            <Trigger Property="Text" Value=""><Setter Property="Visibility" Value="Collapsed" /></Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+            </TextBlock>
+            <DockPanel LastChildFill="False">
+                <Button x:Name="DefaultsButton" DockPanel.Dock="Left" Click="RestoreDefaults" Padding="12,7" />
+                <Button x:Name="SaveButton" DockPanel.Dock="Right" IsDefault="True" Click="Save" Padding="18,7" Margin="12,0,0,0" />
+                <Button x:Name="TrayButton" DockPanel.Dock="Right" Click="HideToTray" Padding="14,7" Margin="8,0,0,0" />
+            </DockPanel>
+        </StackPanel>
+    </Grid>
+</Window>

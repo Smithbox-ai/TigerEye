@@ -1,0 +1,13 @@
+<Viewbox x:Class="TigerEye.MoonTiger"
+         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+         IsHitTestVisible="False">
+    <!-- Crop both layers together, keeping the animation in native image coordinates. -->
+    <Canvas x:Name="Viewport" ClipToBounds="True" Width="768" Height="768">
+        <Canvas x:Name="Artwork" Width="1536" Height="1024">
+            <Image x:Name="Portrait" Width="1536" Height="1024" Stretch="Fill"
+                   RenderOptions.BitmapScalingMode="HighQuality"/>
+            <Canvas x:Name="Eyes" Width="1536" Height="1024"/>
+        </Canvas>
+    </Canvas>
+</Viewbox>
