@@ -15,11 +15,11 @@
 </p>
 
 <p align="center">
-  <img src="TigerEye/Assets/Window/Rain.jpg" width="32%" alt="The tiger resting its chin on its paws as sunlit raindrops splash on the sill">
-  <img src="TigerEye/Assets/Window/Rainbow.jpg" width="32%" alt="The white tiger watching a butterfly beneath a rainbow over the mountains">
-  <img src="TigerEye/Assets/Window/SummerGuest.jpg" width="32%" alt="The tiger looking up at a small green bird on a flowering branch">
+  <img src="TigerEye/Assets/Window/Dawn.jpg" width="32%" alt="A white tiger resting by the window as dawn lights the mountain peaks">
+  <img src="TigerEye/Assets/Window/Sunset.jpg" width="32%" alt="The tiger sitting in golden sunlight as the sun sets behind the mountains">
+  <img src="TigerEye/Assets/Window/Twilight.jpg" width="32%" alt="The tiger watching fireflies by the window at twilight">
   <br>
-  <em><a href="#try-a-five-second-preview">Look into the distance</a> · 10:00 Sunshower · 11:00 Rainbow · 12:00 A winged visitor</em>
+  <em><a href="#try-a-five-second-preview">Look into the distance</a> · 06:00 Dawn · 18:00 Sunset · 19:00 Twilight</em>
 </p>
 
 ## How breaks work

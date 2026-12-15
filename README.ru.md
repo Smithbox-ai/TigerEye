@@ -15,11 +15,11 @@
 </p>
 
 <p align="center">
-  <img src="TigerEye/Assets/Window/Rain.jpg" width="32%" alt="Тигр положил голову на лапы и смотрит на слепой дождь за окном">
-  <img src="TigerEye/Assets/Window/Rainbow.jpg" width="32%" alt="Белый тигр следит за бабочкой на фоне радуги над горами">
-  <img src="TigerEye/Assets/Window/SummerGuest.jpg" width="32%" alt="Тигр смотрит на маленькую зелёную птицу на цветущей ветке">
+  <img src="TigerEye/Assets/Window/Dawn.jpg" width="32%" alt="Белый тигр лежит у окна, за которым рассвет окрашивает горные вершины в розовый цвет">
+  <img src="TigerEye/Assets/Window/Sunset.jpg" width="32%" alt="Тигр сидит у окна и смотрит на закат в горах">
+  <img src="TigerEye/Assets/Window/Twilight.jpg" width="32%" alt="В сумерках тигр наблюдает за светлячками у окна">
   <br>
-  <em><a href="#попробуйте-за-пять-секунд">«Взгляд вдаль»</a> · 10:00 Слепой дождь · 11:00 Радуга · 12:00 Крылатый гость</em>
+  <em><a href="#попробуйте-за-пять-секунд">«Взгляд вдаль»</a> · 06:00 Рассвет · 18:00 Закат · 19:00 Сумерки</em>
 </p>
 
 ## Как устроены перерывы
