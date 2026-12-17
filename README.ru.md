@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <strong><a href="https://github.com/Smithbox-ai/TigerEye/releases/download/v1.0.1/TigerEye-1.0.1-win-x64.zip">Скачать TigerEye 1.0.1 для Windows x64</a></strong> · <a href="https://github.com/Smithbox-ai/TigerEye/releases/download/v1.0.1/TigerEye-1.0.1-win-x64.zip.sha256">SHA-256</a><br>
+  <strong><a href="https://github.com/Smithbox-ai/TigerEye/releases/download/v1.0.2/TigerEye-1.0.2-win-x64.zip">Скачать TigerEye 1.0.2 для Windows x64</a></strong> · <a href="https://github.com/Smithbox-ai/TigerEye/releases/download/v1.0.2/TigerEye-1.0.2-win-x64.zip.sha256">SHA-256</a><br>
   Без установки · Работает без интернета · 8 языков · <a href="LICENSE">Лицензия MIT</a>
 </p>
 
@@ -70,7 +70,7 @@
 Выполните команду в папке с архивом и сравните результат с файлом **SHA-256** по ссылке вверху страницы.
 
 ```powershell
-Get-FileHash .\TigerEye-1.0.1-win-x64.zip -Algorithm SHA256
+Get-FileHash .\TigerEye-1.0.2-win-x64.zip -Algorithm SHA256
 ```
 
 </details>
